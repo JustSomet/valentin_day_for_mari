@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>მაროსთვის ❤️</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f8bbd0;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container { z-index: 10; }
+        h1 { color: #d81b60; font-size: 1.8rem; margin: 20px; }
+        .gif-img { width: 230px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .buttons { display: flex; gap: 15px; justify-content: center; align-items: center; margin-top: 20px; }
+        button {
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        #yesBtn { background-color: #ff4081; color: white; }
+        #noBtn { background-color: #f44336; color: white; }
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 2.5s linear forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="mainGif" class="gif-img" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZhcWJ5YmQ4cXphbnJpM29uNnN3Z3B6Z2Z6Znh6Znh6Znh6Znh6Znh6Znh6Znh6Znh6Znh6Znh6Znh6JmN0PWc/KztT2c4u8mYYUiMKdJ/giphy.gif">
+        <h1 id="questionText">იქნები ჩემი ვალენტინი, მარო? ❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn">კი</button>
+            <button id="noBtn">არა</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionText = document.getElementById('questionText');
+        const mainGif = document.getElementById('mainGif');
+
+        let yesFontSize = 1.1;
+        const messages = ["დარწმუნებული ხარ ბა? 🥺", "ბუბი დაფიქრდი... 💔", "ბოლო ცდაა!", "გთხოოოოვ... ✨"];
+        let msgIndex = 0;
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '90vh';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 2500);
+        }
+
+        noBtn.addEventListener('click', () => {
+            createHeart();
+            noBtn.innerText = messages[msgIndex];
+            msgIndex = (msgIndex + 1) % messages.length;
+            yesFontSize += 0.5;
+            yesBtn.style.fontSize = yesFontSize + "rem";
+            yesBtn.style.padding = (yesFontSize * 12) + "px " + (yesFontSize * 25) + "px";
+        });
+
+        yesBtn.addEventListener('click', () => {
+            confetti();
+            questionText.innerText = "ვიცოდი რო დამთანხმდებოდი ცხოვრებავ ❤️🥰";
+            // მეორე გიფი (გამარჯვების)
+            mainGif.src = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzN5YmNxdGZ3bnNnbmNreXJ5eGZ4eHh6YTNqZzB6eGZpbmR0ZzZpciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0HlIDUad6W761N3W/giphy.gif";
+            noBtn.style.display = 'none';
+            setInterval(createHeart, 200);
+        });
+    </script>
+</body>
+</html>
